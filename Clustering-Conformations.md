@@ -117,7 +117,7 @@ Per-residue clustering writes `clusters/`:
 
 - `clusters/assignments.csv`: the cluster of every model at every residue, with the residue's curvature and torsion
 - `clusters/residues.csv`: per residue, the number of clusters and the noise fraction
-- `clusters/clusters.png`: the cluster of every model (rows) at every residue (columns), with the number of clusters per residue above; grey is noise
+- `clusters/clusters.png`: the cluster of every model (rows) at every residue (columns), with the number of clusters per residue above; light grey is noise, and clusters 18 and above share dark grey ("Other clusters (18+)")
 
 Labels are assigned independently at each residue, so cluster 0 at one residue is unrelated to cluster 0 at another. To look at residues in detail, add `--plot-residues` (e.g. `--plot-residues 45,A:50-52`): each chosen residue gets a curvature vs torsion plot coloured by cluster in `residue_plots/`. From Python, `notebooks/04_clustering_conformations.ipynb` shows how to draw the same plot from `assignments_df`.
 

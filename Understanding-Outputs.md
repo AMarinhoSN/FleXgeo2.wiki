@@ -107,9 +107,13 @@ not turn the rest of the map black; larger distances share the top colour, marke
 arrow on the colour bar. The exact values are in `reference/distances.csv`.
 
 `clusters/clusters.png` shows the cluster of every model (rows) at every residue
-(columns), with the number of clusters per residue above. Grey is noise. Labels are
-assigned independently at each residue, so cluster 0 at one residue is unrelated to
+(columns), with the number of clusters per residue above. Light grey is noise. Labels
+are assigned independently at each residue, so cluster 0 at one residue is unrelated to
 cluster 0 at another.
+
+Clusters 0-17 have their own colour, the same in every figure. Residues with more
+clusters than that are rare; clusters 18 and above share dark grey and one "Other
+clusters (18+)" legend entry. Their exact labels are in `clusters/assignments.csv`.
 
 `residue_plots/<chain>_<residue number>_<name>.png` shows one chosen residue in
 `(curvature, torsion)` space, one point per model: coloured by cluster when per-residue
