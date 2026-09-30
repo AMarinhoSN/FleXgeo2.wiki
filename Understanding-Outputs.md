@@ -98,9 +98,10 @@ traces), `dmax`, and, when those analyses ran, the number of clusters per residu
 mean distance to the reference. Panels share the residue axis, so a residue can be read
 across all of them.
 
-`reference/heatmap.png` shows the distance to the reference for every model (x) and
-residue (y). Bright columns mark conformations that differ from the reference; bright
-rows mark residues that differ in many conformations. The colour scale starts at 0 and
+`reference/heatmap.png` shows the distance to the reference for every residue (x) and
+model (y), laid out like `clusters/clusters.png` and aligned with `overview.png` by
+residue. Bright rows mark models that differ from the reference at many residues; bright
+columns mark residues that differ in many models. The colour scale starts at 0 and
 ends at the 99th percentile of each chain's distances, so a few very large distances do
 not turn the rest of the map black; larger distances share the top colour, marked by the
 arrow on the colour bar. The exact values are in `reference/distances.csv`.
