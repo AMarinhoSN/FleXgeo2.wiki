@@ -88,6 +88,10 @@ range. See [Clustering Conformations](Clustering-Conformations).
 
 ## Plots
 
+Figures are PNG by default; with `--plot-format pdf` or `--plot-format svg` every figure
+is written in that format instead (e.g. `overview.pdf`), and the output folder's
+`README.md` uses the same names.
+
 `overview.png` shows every per-residue result along the sequence, one panel each:
 curvature and torsion (ensemble mean +/- standard deviation, with individual model
 traces), `dmax`, and, when those analyses ran, the number of clusters per residue and the

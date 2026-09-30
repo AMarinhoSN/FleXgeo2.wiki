@@ -68,6 +68,12 @@ FleXgeo2 overlays individual model traces on the curvature and torsion panels of
 flexgeo2 path/to/ensemble.pdb --max-models-in-plot 20
 ```
 
+Use `--plot-format` to choose the file format of every figure: `png` (default), `pdf` or `svg`. PDF and SVG are vector formats for publication; their text stays editable in Illustrator or Inkscape.
+
+```bash
+flexgeo2 path/to/ensemble.pdb --plot-format pdf
+```
+
 To hide individual model overlays and show only the ensemble mean and standard deviation band:
 
 ```bash
@@ -158,6 +164,7 @@ flexgeo2 path/to/ensemble.pdb \
 | `--n-jobs` | Workers passed to Melodia | `1` |
 | `--max-models-in-plot` | Maximum individual model traces in `overview.png` | `12` |
 | `--hide-model-traces` | Hide individual model traces | `False` |
+| `--plot-format` | Figure format: `png`, `pdf` or `svg` | `png` |
 | `--dmax-outlier-fraction` | Sparse extreme-bin cutoff for `dmax` | `0.01` |
 | `--reference-model` | Input model (PDB `MODEL` number) to use as reference state | None |
 | `--reference-pdb` | External PDB to use as reference state | None |
