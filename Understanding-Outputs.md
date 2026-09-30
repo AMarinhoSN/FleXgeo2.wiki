@@ -43,6 +43,11 @@ Some files are written only when they apply:
   `clusters/clusters_<chain>.png`: with more than 4 chains, these figures are written
   one per chain instead of one for all chains, which would be too tall to read
 
+In file names, `<chain>` is the chain ID. When two chain IDs differ only by case (e.g.
+`A` and `a` in a large assembly), the one that is not upper case gets a `_lower` suffix
+(`overview_a_lower.png`, `reference/matrices/a_lower.csv`), because macOS and Windows
+treat `overview_A.png` and `overview_a.png` as the same file.
+
 ## README.md and run.json
 
 `README.md` is written for people: the input, the analyses and their settings, the most
