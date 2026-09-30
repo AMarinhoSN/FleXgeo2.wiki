@@ -89,4 +89,6 @@ The mean distance per residue is also plotted in `overview.png`, aligned with cu
 
 The distance heatmap places models on the x axis and residues on the y axis, in sequence order. Brighter cells show larger distance to the reference state in `(curvature, torsion)` space. A bright row marks a residue that differs from the reference in many models; a bright column marks a model that differs from the reference at many residues.
 
+The colour scale runs from 0 to the 99th percentile of each chain's distances. Torsion can spike where curvature is near zero, and without the cap a handful of such cells would set the scale and leave the rest of the map black. Distances above the cap share the top colour; the arrow at the top of the colour bar shows that the scale is capped. Read exact values from `reference/distances.csv`.
+
 For a runnable version of this workflow, see `notebooks/03_reference_comparison.ipynb`.

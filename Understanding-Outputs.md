@@ -100,7 +100,10 @@ across all of them.
 
 `reference/heatmap.png` shows the distance to the reference for every model (x) and
 residue (y). Bright columns mark conformations that differ from the reference; bright
-rows mark residues that differ in many conformations.
+rows mark residues that differ in many conformations. The colour scale starts at 0 and
+ends at the 99th percentile of each chain's distances, so a few very large distances do
+not turn the rest of the map black; larger distances share the top colour, marked by the
+arrow on the colour bar. The exact values are in `reference/distances.csv`.
 
 `clusters/clusters.png` shows the cluster of every model (rows) at every residue
 (columns), with the number of clusters per residue above. Grey is noise. Labels are
