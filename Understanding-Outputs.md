@@ -37,6 +37,8 @@ Two more files are written when they apply:
   when the input has more than one chain
 - `reference/matrices/<chain>.csv`: distances to the reference as a models x residues
   matrix, one file per chain, with `--distance-matrices`
+- `residue_plots/<chain>_<residue number>_<name>.png`: curvature vs torsion of each
+  residue chosen with `--plot-residues`
 
 ## README.md and run.json
 
@@ -100,6 +102,12 @@ rows mark residues that differ in many conformations.
 (columns), with the number of clusters per residue above. Grey is noise. Labels are
 assigned independently at each residue, so cluster 0 at one residue is unrelated to
 cluster 0 at another.
+
+`residue_plots/<chain>_<residue number>_<name>.png` shows one chosen residue in
+`(curvature, torsion)` space, one point per model: coloured by cluster when per-residue
+clustering ran, with the reference marked by a star when one was given, and the residue's
+`dmax` in the title. File names start with the zero-padded residue number, so they sort
+in sequence order.
 
 `range_clusters/<chain>_<start-end>.png` shows the models of one residue range on the
 first two principal components of the range's geometry, coloured by cluster.

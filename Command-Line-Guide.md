@@ -74,6 +74,17 @@ To hide individual model overlays and show only the ensemble mean and standard d
 flexgeo2 path/to/ensemble.pdb --hide-model-traces
 ```
 
+## Plotting chosen residues
+
+Use `--plot-residues` to plot curvature against torsion for chosen residues, one point per model. Each residue gets its own PNG in `residue_plots/`. Points are coloured by cluster when `--cluster-residues` is also given, the reference is marked with a star when a reference is given, and the title shows the residue's `dmax`.
+
+```bash
+flexgeo2 path/to/ensemble.pdb --plot-residues 45
+flexgeo2 path/to/ensemble.pdb --cluster-residues --plot-residues 45,A:50-52
+```
+
+A selection is a residue number (`45`) or range (`45-50`), optionally with a chain (`A:45`, `A:45-50`). Separate several with commas or repeat the option. Without a chain, a selection applies to every analysed chain that has the residue. Residues that are not in the structure are reported before Melodia runs.
+
 ## dmax tuning
 
 `dmax` is computed from outlier-trimmed curvature and torsion extrema. The default trimming threshold is `0.01`, meaning sparse extreme bins with less than 1% of a residue's observations are ignored.
@@ -156,5 +167,6 @@ flexgeo2 path/to/ensemble.pdb \
 | `--cluster-min-samples` | HDBSCAN `min_samples` | None |
 | `--cluster-residue-range` | Residue window for range clustering; can be repeated | None |
 | `--distance-matrices` | Also write distance matrices (needs a reference) | `False` |
+| `--plot-residues` | Plot curvature vs torsion for chosen residues; can be repeated | None |
 
-`--output-verbose` from the April 2026 preview was removed: per-model tables are now written by default, distance matrices need `--distance-matrices`, and per-residue cluster plots are replaced by `clusters/clusters.png`. See the [changelog](https://github.com/AMarinhoSN/FleXgeo2/blob/main/CHANGELOG.md).
+`--output-verbose` from the April 2026 preview was removed: per-model tables are now written by default, distance matrices need `--distance-matrices`, and per-residue cluster plots are replaced by `clusters/clusters.png` (all residues) and `--plot-residues` (chosen residues). See the [changelog](https://github.com/AMarinhoSN/FleXgeo2/blob/main/CHANGELOG.md).
