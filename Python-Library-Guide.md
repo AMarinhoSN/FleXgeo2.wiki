@@ -87,6 +87,37 @@ result.save("path/to/results")
 
 Tables with one row per model and residue (`raw_df`, `DistanceResult.long_df`, the per-residue `assignments_df`) start with `chain, model, order, name, residue_label`, so they can be joined on those columns. `model` is the PDB `MODEL` number.
 
+## Figures
+
+Every figure FleXgeo2 writes can also be drawn from a result, without writing files. Each
+method returns a matplotlib `Figure`:
+
+| Method | Figure | Needs |
+| --- | --- | --- |
+| `result.plot_overview(chains=None)` | `overview.png` | |
+| `result.plot_distance_heatmap(chains=None)` | `reference/heatmap.png` | a reference |
+| `result.plot_cluster_map(chains=None)` | `clusters/clusters.png` | `cluster_residues=True` |
+| `result.plot_residue("A:45")` | `residue_plots/...` | |
+| `result.plot_residue_range("A:10-20")` | `range_clusters/...` | that range in `cluster_residue_ranges` |
+
+`chains` takes a chain ID or a list of them. `plot_residue` takes a residue number, or
+`"CHAIN:NUMBER"` when several chains have that number. The overview uses the run's
+`max_models_in_plot` and `hide_model_traces`.
+
+Save a figure with `save_figure`, which saves it as FleXgeo2 saves its own: PDFs embed
+TrueType fonts and SVGs keep text as text, so the figure stays editable. `fig.savefig()`
+uses your session's matplotlib settings instead (Type 3 fonts in PDF by default).
+
+```python
+from flexgeo2 import save_figure
+
+fig = result.plot_residue("A:71")
+save_figure(fig, "leu71.pdf")
+```
+
+Drawing a figure does not change your matplotlib settings, and your settings do not
+change FleXgeo2's figures.
+
 ## CLI to Python examples
 
 Basic run:
