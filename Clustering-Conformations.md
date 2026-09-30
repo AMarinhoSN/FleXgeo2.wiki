@@ -86,7 +86,23 @@ ClusteringConfig(
 )
 ```
 
-`min_cluster_size` defaults to `5`. `min_samples` defaults to `None`, which lets HDBSCAN use its own default behavior.
+### Defaults
+
+- `min_cluster_size` (smallest cluster, in models) defaults to 5% of the models, at least 5: 5 for up to 100 models, 15 for 301, 50 for 1000.
+- `min_samples` defaults to 5, or `min_cluster_size` if that is smaller.
+- A residue or range may form a single cluster (HDBSCAN's `allow_single_cluster`). Without it, HDBSCAN has to split every residue into at least two clusters or call all of it noise, even when the residue has one state.
+
+These were chosen on synthetic ensembles with known states (20 to 1000 models, 5 and 10 degree dihedral noise; residues with one state, two states 50/50 or 80/20, and three states) and checked on `pdb2lj5.pdb`:
+
+- Residues with one state form one cluster in 95-100% of cases; with the earlier defaults (fixed size 5, no single cluster) they never did: they were split or all noise. On 2LJ5 the earlier defaults split all 76 residues, up to 12 clusters each; the new ones split 2 (THR12 and LEU71).
+- Per residue, switches between states are found as well as before, and minority states down to 5% of the models can form their own cluster. In residue ranges, a minority state (20% of the models) carried by a single residue of a ten-residue window can now merge into the main cluster; the earlier defaults only partly separated it.
+- A fixed size of 5 splits single-state residues more often as the ensemble grows. HDBSCAN's own `min_samples` default (equal to `min_cluster_size`) smooths so much at 1000 models that clear two-state ranges merge.
+
+Set `--cluster-min-size` to require larger states (or to find smaller ones), and `--cluster-min-samples` to change how conservative the density estimate is.
+
+### Noise
+
+HDBSCAN labels a model as noise (`-1`) when it lies outside the dense core of every cluster. Noise does not mean the conformation is wrong or rare: in a residue with one broad state, around half of the models are often noise, the tail of that state. Read `n_clusters` for the number of states and `noise_fraction` for how spread out they are.
 
 ## In-memory results
 

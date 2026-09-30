@@ -170,8 +170,8 @@ flexgeo2 path/to/ensemble.pdb \
 | `--reference-pdb` | External PDB to use as reference state | None |
 | `--reference-pdb-model` | Model from external reference PDB | First model |
 | `--cluster-residues` | Run per-residue HDBSCAN clustering | `False` |
-| `--cluster-min-size` | HDBSCAN `min_cluster_size` | `5` |
-| `--cluster-min-samples` | HDBSCAN `min_samples` | None |
+| `--cluster-min-size` | HDBSCAN `min_cluster_size`: smallest cluster, in models | 5% of the models, at least 5 |
+| `--cluster-min-samples` | HDBSCAN `min_samples`: larger values label more models as noise | 5 (or `--cluster-min-size` if smaller) |
 | `--cluster-residue-range` | Residue window for range clustering; can be repeated | None |
 | `--distance-matrices` | Also write distance matrices (needs a reference) | `False` |
 | `--plot-residues` | Plot curvature vs torsion for chosen residues; can be repeated | None |
