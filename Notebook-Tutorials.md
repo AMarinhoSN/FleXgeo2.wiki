@@ -24,3 +24,5 @@ Use `02_working_with_results.ipynb` when you want to build custom tables, figure
 ## Notes
 
 The notebooks may create temporary output directories while running. When adapting examples for your own project, replace temporary paths with project-specific paths such as `results/`, `analysis/results/`, or another directory under your working folder.
+
+FleXgeo2 does not write into an output folder that already has files. If you re-run a cell that writes results into the same folder, pass `OutputConfig(overwrite=True)` or give each run its own folder.

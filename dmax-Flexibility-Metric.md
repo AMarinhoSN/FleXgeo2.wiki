@@ -10,15 +10,13 @@ A high `dmax` value marks a residue whose local backbone geometry spans a wide r
 
 ## Output columns
 
-`residue_summary.csv` includes:
+`geometry/residues.csv` includes `dmax` for every residue, and `overview.png` plots it along the sequence. The output folder's `README.md` lists the most flexible residues.
 
-- `curvature_dmax_min`
-- `curvature_dmax_max`
-- `torsion_dmax_min`
-- `torsion_dmax_max`
-- `dmax`
+The trimmed bounds used in the calculation are in `result.residue_summary_df` when using FleXgeo2 from Python:
 
-The four extrema columns show the trimmed curvature and torsion bounds used in the calculation.
+- `curvature_dmax_min`, `curvature_dmax_max`: trimmed curvature bounds
+- `torsion_dmax_min`, `torsion_dmax_max`: trimmed torsion bounds
+- `curvature_dmax_bin_width`, `torsion_dmax_bin_width`: histogram bin widths used for trimming
 
 ## Command-line tuning
 

@@ -6,7 +6,7 @@ Large distances mark residues whose local backbone geometry differs strongly fro
 
 ## Reference model from the input ensemble
 
-Use `--reference-model` when the reference state is already present in the input PDB.
+Use `--reference-model` when the reference state is already present in the input PDB. Models are identified by their PDB `MODEL` number.
 
 ```bash
 flexgeo2 path/to/ensemble.pdb --reference-model 1
@@ -75,22 +75,18 @@ distance_result.summary_df.sort_values(
 
 ## Output files
 
-Default reference outputs:
+Reference comparison writes `reference/`:
 
-- `distance_to_reference_summary.csv`
-- `plots/distance_to_reference_heatmap.png`
+- `reference/distances.csv`: for every model and residue, the curvature and torsion of the model and of the reference, and the distance between them
+- `reference/residues.csv`: per residue, the mean, standard deviation, minimum and maximum distance
+- `reference/heatmap.png`: the distance for every model and residue
 
-Verbose reference outputs:
+With `--distance-matrices` (`OutputConfig(distance_matrices=True)` in Python), FleXgeo2 also writes `reference/matrices/<chain>.csv`: the distances as a models x residues matrix, one file per chain.
 
-- `distance_to_reference_long.csv`
-- `distance_matrices/<chain>_distance_matrix.csv`
-- `chains/<chain>/distance_to_reference_long.csv`
-- `chains/<chain>/distance_to_reference_summary.csv`
-- `chains/<chain>/distance_to_reference_matrix.csv`
-- `chains/<chain>/distance_to_reference_heatmap.png`
+The mean distance per residue is also plotted in `overview.png`, aligned with curvature, torsion and `dmax`.
 
 ## How to read the heatmap
 
-The distance heatmap places models on one axis and residues on the other. Brighter regions show larger distance to the reference state in `(curvature, torsion)` space. Localized bright columns can indicate residues with strong reference-state differences; bands across many residues can indicate model-level conformational shifts.
+The distance heatmap places models on the x axis and residues on the y axis, in sequence order. Brighter cells show larger distance to the reference state in `(curvature, torsion)` space. A bright row marks a residue that differs from the reference in many models; a bright column marks a model that differs from the reference at many residues.
 
 For a runnable version of this workflow, see `notebooks/03_reference_comparison.ipynb`.

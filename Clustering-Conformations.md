@@ -113,29 +113,29 @@ range_clusters.summary_df
 
 ## Output files
 
-Default per-residue clustering outputs:
+Per-residue clustering writes `clusters/`:
 
-- `residue_cluster_summary.csv`
-- `cluster_plots/<chain>_<residue>_clusters.png`
+- `clusters/assignments.csv`: the cluster of every model at every residue, with the residue's curvature and torsion
+- `clusters/residues.csv`: per residue, the number of clusters and the noise fraction
+- `clusters/clusters.png`: the cluster of every model (rows) at every residue (columns), with the number of clusters per residue above; grey is noise
 
-Verbose per-residue clustering output:
+Labels are assigned independently at each residue, so cluster 0 at one residue is unrelated to cluster 0 at another. To look at one residue in detail, plot its `(curvature, torsion)` values from `assignments_df`; `notebooks/04_clustering_conformations.ipynb` shows how.
 
-- `residue_cluster_assignments.csv`
+Residue-range clustering writes `range_clusters/`:
 
-Default residue-range clustering outputs:
+- `range_clusters/assignments.csv`: the cluster of every model for each range, with PCA plot coordinates
+- `range_clusters/ranges.csv`: per range, the number of clusters and the noise fraction
+- `range_clusters/<chain>_<start-end>.png`: the models on the first two principal components, coloured by cluster
 
-- `residue_range_cluster_summary.csv`
-- `range_cluster_plots/<chain>_<start-end>_clusters.png`
-
-Verbose residue-range clustering output:
-
-- `residue_range_cluster_assignments.csv`
+The `README.md` in the output folder lists the residues with the most clusters and the result of each range. When every model in a range is labelled noise, FleXgeo2 suggests a smaller `--cluster-min-size` in both the README and the terminal summary.
 
 ## Important columns
 
 `n_clusters` counts non-noise HDBSCAN clusters.
 
 `noise_fraction` is the fraction of conformations labeled `-1`.
+
+`models` is the number of conformations clustered; for ranges, `residues` is the number of residues in the range.
 
 `cluster` is the assigned HDBSCAN cluster label for a conformation.
 

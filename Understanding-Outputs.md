@@ -1,95 +1,119 @@
 # Understanding Outputs
 
-FleXgeo2 writes a compact default output set for most analyses. Use `--output-verbose` when you want detailed intermediate tables, distance matrices, and duplicated per-chain output folders.
+FleXgeo2 writes one folder per run, organised with one subfolder per analysis. Folders for
+optional analyses are only created when that analysis runs.
 
-## Default outputs
+Every output folder explains itself: start with its `README.md`, which lists what ran, the
+key results, and a description of every file and column written in that run.
 
-A standard run writes:
+## Layout
 
-- `geometry_descriptors.csv`
-- `residue_summary.csv`
-- `model_summary_overall.csv`
-- `plots/ensemble_overview.png`
+```
+results/
+├── README.md                    # start here: what ran, key results, guide to every file
+├── run.json                     # parameters, package versions, input checksums
+├── overview.png                 # per-residue results along the sequence
+├── geometry/
+│   ├── descriptors.csv          # per model and residue: curvature, torsion, ...
+│   ├── residues.csv             # per residue: mean, SD, range and dmax
+│   └── models.csv               # per model: deviation from the ensemble mean
+├── reference/                   # with --reference-model or --reference-pdb
+│   ├── distances.csv            # per model and residue: distance to the reference
+│   ├── residues.csv             # per residue: distance statistics
+│   └── heatmap.png
+├── clusters/                    # with --cluster-residues
+│   ├── assignments.csv          # per model and residue: cluster label, probability
+│   ├── residues.csv             # per residue: number of clusters, noise fraction
+│   └── clusters.png             # cluster of every model at every residue
+└── range_clusters/              # with --cluster-residue-range
+    ├── assignments.csv          # per model and range: cluster label, PCA coordinates
+    ├── ranges.csv               # per range: number of clusters, noise fraction
+    └── <chain>_<start-end>.png
+```
 
-If reference-state comparison is enabled, FleXgeo2 also writes:
+Two more files are written when they apply:
 
-- `distance_to_reference_summary.csv`
-- `plots/distance_to_reference_heatmap.png`
+- `geometry/models_by_chain.csv`: the per-model summary computed separately for each chain,
+  when the input has more than one chain
+- `reference/matrices/<chain>.csv`: distances to the reference as a models x residues
+  matrix, one file per chain, with `--distance-matrices`
 
-If per-residue clustering is enabled, FleXgeo2 also writes:
+## README.md and run.json
 
-- `residue_cluster_summary.csv`
-- `cluster_plots/<chain>_<residue>_clusters.png`
+`README.md` is written for people: the input, the analyses and their settings, the most
+flexible residues, the residues furthest from the reference, which residues split into
+clusters, the range clustering results, and a guide to the files.
 
-If residue-range clustering is enabled, FleXgeo2 also writes:
+`run.json` is written for reproducibility: the FleXgeo2 version, the time of the run, the
+input and reference files with their SHA-256 checksums, every parameter, the Python,
+platform and package versions, and the list of files written.
 
-- `residue_range_cluster_summary.csv`
-- `range_cluster_plots/<chain>_<start-end>_clusters.png`
+## Tables
 
-## Verbose outputs
+All tables are in long ("tidy") format with a `chain` column, so a single chain can be
+selected by filtering that column. Tables with one row per model and residue start with
+the same columns, `chain, model, order, name, residue_label`, so they can be joined on
+them.
 
-With `--output-verbose`, FleXgeo2 adds:
+- `model` is the PDB `MODEL` number of the conformation.
+- `order` is the residue number from the PDB file (author numbering).
+- `residue_label` is the residue name and number, e.g. `ALA45`.
 
-- `model_summary_by_chain.csv`
-- `distance_to_reference_long.csv`
-- `distance_matrices/<chain>_distance_matrix.csv`
-- `residue_cluster_assignments.csv`
-- `residue_range_cluster_assignments.csv`
-- `chains/<chain>/geometry_descriptors.csv`
-- `chains/<chain>/residue_summary.csv`
-- `chains/<chain>/model_summary.csv`
-- `chains/<chain>/curvature_torsion.png`
-- `chains/<chain>/distance_to_reference_long.csv`
-- `chains/<chain>/distance_to_reference_summary.csv`
-- `chains/<chain>/distance_to_reference_matrix.csv`
-- `chains/<chain>/distance_to_reference_heatmap.png`
-- `chains/<chain>/residue_cluster_assignments.csv`
-- `chains/<chain>/residue_cluster_summary.csv`
-- `chains/<chain>/cluster_plots/<residue>_clusters.png`
-- `chains/<chain>/residue_range_cluster_assignments.csv`
-- `chains/<chain>/residue_range_cluster_summary.csv`
-- `chains/<chain>/range_cluster_plots/<start-end>_clusters.png`
+`geometry/descriptors.csv` holds the Melodia descriptors for every model and residue:
+`curvature` and `torsion` of the C-alpha spline (1/Å), `arc_length` (Å), `writhing`, and
+the `phi` and `psi` backbone dihedrals (degrees).
 
-## Important tables
+`geometry/residues.csv` summarises each residue over the ensemble: mean, standard
+deviation, minimum and maximum of curvature and torsion, the number of models, and
+[`dmax`](dmax-Flexibility-Metric).
 
-`geometry_descriptors.csv` contains the normalized per-model, per-chain, per-residue Melodia descriptors. FleXgeo2 expects Melodia-derived columns including `model`, `chain`, `order`, `name`, `curvature`, and `torsion`.
+`geometry/models.csv` summarises each model: its mean curvature and torsion and its mean
+absolute deviation from the ensemble mean, which flags conformations that differ from
+the rest.
 
-`residue_summary.csv` summarizes each residue across models. It includes curvature and torsion summaries plus `dmax` and the trimmed extrema used to compute it:
+`reference/distances.csv` gives, for every model and residue, the curvature and torsion of
+the model and of the reference, and the Euclidean distance between them.
+`reference/residues.csv` summarises those distances per residue. See
+[Reference-State Comparison](Reference-State-Comparison).
 
-- `curvature_dmax_min`
-- `curvature_dmax_max`
-- `torsion_dmax_min`
-- `torsion_dmax_max`
-- `dmax`
+`clusters/assignments.csv` gives the HDBSCAN cluster of every model at every residue
+(`-1` is noise) and its membership probability. `clusters/residues.csv` gives, per
+residue, the number of clusters and the fraction of models labelled as noise.
 
-`model_summary_overall.csv` summarizes each model across the selected chains. It is useful for finding conformations that differ strongly from the ensemble average.
+`range_clusters/assignments.csv` gives the cluster of every model for each residue range,
+with the PCA coordinates used for plotting. `range_clusters/ranges.csv` summarises each
+range. See [Clustering Conformations](Clustering-Conformations).
 
-`model_summary_by_chain.csv`, available in verbose mode, gives the same model-level view split by chain.
+## Plots
 
-`distance_to_reference_summary.csv` summarizes each residue's distance to the selected reference state.
+`overview.png` shows every per-residue result along the sequence, one panel each:
+curvature and torsion (ensemble mean +/- standard deviation, with individual model
+traces), `dmax`, and, when those analyses ran, the number of clusters per residue and the
+mean distance to the reference. Panels share the residue axis, so a residue can be read
+across all of them.
 
-`distance_to_reference_long.csv`, available in verbose mode, keeps the model-by-residue distance values used to build summaries and heatmaps.
+`reference/heatmap.png` shows the distance to the reference for every model (x) and
+residue (y). Bright columns mark conformations that differ from the reference; bright
+rows mark residues that differ in many conformations.
 
-`residue_cluster_summary.csv` reports per-residue HDBSCAN clustering results, including cluster counts and noise fractions.
+`clusters/clusters.png` shows the cluster of every model (rows) at every residue
+(columns), with the number of clusters per residue above. Grey is noise. Labels are
+assigned independently at each residue, so cluster 0 at one residue is unrelated to
+cluster 0 at another.
 
-`residue_cluster_assignments.csv`, available in verbose mode, lists the cluster label and probability for each conformation at each residue.
+`range_clusters/<chain>_<start-end>.png` shows the models of one residue range on the
+first two principal components of the range's geometry, coloured by cluster.
 
-`residue_range_cluster_summary.csv` reports HDBSCAN clustering results for each selected residue window.
+## Rerunning into the same folder
 
-`residue_range_cluster_assignments.csv`, available in verbose mode, lists range-level cluster labels, probabilities, and PCA plot coordinates for each conformation.
+FleXgeo2 does not write into an output folder that already contains files, so the results
+of different runs never mix. To replace an earlier run, add `--overwrite`
+(`OutputConfig(overwrite=True)` in Python): the files of the earlier run are removed
+first, and any other files in the folder are kept.
 
-## Important plots
+## Upgrading from v2.0.0
 
-`plots/ensemble_overview.png` shows residue-level geometry summaries along the sequence. Residue positions use Melodia's `order` column.
-
-`plots/distance_to_reference_heatmap.png` shows models on one axis and residues on the other. Brighter regions indicate residues whose local curvature/torsion geometry is farther from the reference state.
-
-`cluster_plots/<chain>_<residue>_clusters.png` shows per-residue conformation clusters in `(curvature, torsion)` space.
-
-`range_cluster_plots/<chain>_<start-end>_clusters.png` shows residue-range clustering in a two-dimensional PCA projection of the combined geometry signature.
-
-## Choosing default or verbose mode
-
-Use the default output set when you want compact summary artifacts for figures, reports, or first-pass analysis.
-
-Use `--output-verbose` when you need per-chain files, full model-by-residue distance values, cluster assignment tables, or CSV matrices for downstream statistical analysis.
+v2.0.0 wrote a different layout (e.g. `geometry_descriptors.csv`,
+`plots/ensemble_overview.png`, `chains/<chain>/...`) and had an `--output-verbose` option.
+The [changelog](https://github.com/AMarinhoSN/FleXgeo2/blob/main/CHANGELOG.md) maps every
+old file to its new location.

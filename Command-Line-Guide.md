@@ -1,6 +1,6 @@
 # Command Line Guide
 
-The `flexgeo2` command computes Melodia differential-geometry descriptors from a PDB file and writes CSV tables and plots.
+The `flexgeo2` command computes Melodia differential-geometry descriptors from a PDB file, writes CSV tables and plots, and prints a short summary of the results.
 
 ```bash
 flexgeo2 path/to/structure.pdb [options]
@@ -16,14 +16,34 @@ Options:
 
 - `pdb_file`: input PDB file
 - `--output-dir PATH`: directory for CSV and plot outputs, default `results`
-- `--output-verbose`: write detailed intermediate tables and per-chain output folders
+- `--overwrite`: replace the outputs of an earlier run in `--output-dir`
+- `--distance-matrices`: also write the distances to the reference as one models x residues matrix per chain (needs a reference)
 
 Examples:
 
 ```bash
 flexgeo2 path/to/structure.pdb --output-dir results
-flexgeo2 path/to/structure.pdb --output-verbose
+flexgeo2 path/to/structure.pdb --output-dir results --overwrite
 ```
+
+FleXgeo2 refuses to write into an output folder that already contains files, so the results of different runs never mix. `--overwrite` removes the files of the earlier run first and keeps any other files in the folder.
+
+See [Understanding Outputs](Understanding-Outputs) for what each file contains.
+
+## What the command prints
+
+After a run, `flexgeo2` prints what it analysed, the headline result of each analysis, and where the results are:
+
+```
+FleXgeo2 analysed pdb2lj5.pdb: 301 models, 1 chain (A), 76 residues.
+
+Most flexible residues (dmax): A LEU71 (2.308), A GLY75 (1.934), A GLY76 (1.934)
+Furthest from input model 1 (mean distance): A LEU71 (1.634), A LEU67 (1.116), A GLY10 (0.764)
+
+Results: results/ (9 files); start with README.md
+```
+
+Mistakes in the input (a missing file, an unknown chain or model, a residue range that is not in the structure) are reported as a one-line `flexgeo2: error: ...` before Melodia runs, and the command exits with status 1.
 
 ## Chain filtering and workers
 
@@ -42,7 +62,7 @@ flexgeo2 path/to/ensemble.pdb --chain A --n-jobs 4
 
 ## Plot controls
 
-FleXgeo2 overlays individual model traces on ensemble plots by default, up to the configured limit.
+FleXgeo2 overlays individual model traces on the curvature and torsion panels of `overview.png` by default, up to the configured limit.
 
 ```bash
 flexgeo2 path/to/ensemble.pdb --max-models-in-plot 20
@@ -66,7 +86,7 @@ The value must be greater than or equal to `0` and less than `1`.
 
 ## Reference-state comparison
 
-Use `--reference-model` to compare every model in the input ensemble to one model from the same input PDB.
+Use `--reference-model` to compare every model in the input ensemble to one model from the same input PDB. Models are identified by their PDB `MODEL` number.
 
 ```bash
 flexgeo2 path/to/ensemble.pdb --reference-model 1
@@ -122,16 +142,19 @@ flexgeo2 path/to/ensemble.pdb \
 | --- | --- | --- |
 | `pdb_file` | Input PDB file | Required |
 | `--output-dir` | Directory for CSV and plot outputs | `results` |
+| `--overwrite` | Replace an earlier run's outputs in `--output-dir` | `False` |
 | `--chain` | Chain ID to keep; can be repeated | All chains |
 | `--n-jobs` | Workers passed to Melodia | `1` |
-| `--max-models-in-plot` | Maximum individual model traces per chain plot | `12` |
+| `--max-models-in-plot` | Maximum individual model traces in `overview.png` | `12` |
 | `--hide-model-traces` | Hide individual model traces | `False` |
 | `--dmax-outlier-fraction` | Sparse extreme-bin cutoff for `dmax` | `0.01` |
-| `--reference-model` | Input model to use as reference state | None |
+| `--reference-model` | Input model (PDB `MODEL` number) to use as reference state | None |
 | `--reference-pdb` | External PDB to use as reference state | None |
 | `--reference-pdb-model` | Model from external reference PDB | First model |
 | `--cluster-residues` | Run per-residue HDBSCAN clustering | `False` |
 | `--cluster-min-size` | HDBSCAN `min_cluster_size` | `5` |
 | `--cluster-min-samples` | HDBSCAN `min_samples` | None |
 | `--cluster-residue-range` | Residue window for range clustering; can be repeated | None |
-| `--output-verbose` | Write detailed outputs and per-chain folders | `False` |
+| `--distance-matrices` | Also write distance matrices (needs a reference) | `False` |
+
+`--output-verbose` from v2.0.0 was removed: per-model tables are now written by default, distance matrices need `--distance-matrices`, and per-residue cluster plots are replaced by `clusters/clusters.png`. See the [changelog](https://github.com/AMarinhoSN/FleXgeo2/blob/main/CHANGELOG.md).

@@ -40,9 +40,18 @@ config = AnalysisConfig(
         min_cluster_size=8,
         min_samples=4,
     ),
-    output=OutputConfig(output_dir="path/to/results", verbose=True),
+    output=OutputConfig(output_dir="path/to/results", distance_matrices=True),
 )
 ```
+
+## OutputConfig
+
+- `output_dir`: where to write the results, default `results`
+- `write_files`: set to `False` to keep the results in memory only
+- `overwrite`: allow writing into a folder that already has files, replacing an earlier run's outputs (other files are kept); default `False`
+- `distance_matrices`: also write `reference/matrices/<chain>.csv`; needs a reference
+
+Configuration mistakes (an unknown chain or model, a residue range that is not in the structure, a non-empty output folder without `overwrite=True`) raise an error before Melodia runs.
 
 ## Running without writing files
 
@@ -71,11 +80,14 @@ result = FlexGeo2App().run(
 - `distance_result`: optional `DistanceResult`
 - `residue_clustering`: optional `ResidueClusteringResult`
 - `residue_range_clustering`: optional `ResidueRangeClusteringResult`
-- `outputs`: `OutputArtifacts` with paths to written files
+- `outputs`: `OutputArtifacts` with paths to written files, including `readme` and `run_manifest`
+- `config`: the `AnalysisConfig` that produced the result
 
 `DistanceResult` contains `long_df`, `summary_df`, and `reference_label`.
 
 `ResidueClusteringResult` and `ResidueRangeClusteringResult` each contain `assignments_df` and `summary_df`.
+
+Tables with one row per model and residue (`raw_df`, `DistanceResult.long_df`, the per-residue `assignments_df`) start with `chain, model, order, name, residue_label`, so they can be joined on those columns. `model` is the PDB `MODEL` number.
 
 ## CLI to Python examples
 
@@ -204,7 +216,7 @@ assignments_df, cluster_summary_df = clusters.cluster_residues(
 from flexgeo2.config import OutputConfig
 from flexgeo2.outputs import OutputWriter
 
-writer = OutputWriter(OutputConfig(output_dir="path/to/results", verbose=False))
+writer = OutputWriter(OutputConfig(output_dir="path/to/results"))
 artifacts = writer.write(
     result,
     max_models_in_plot=12,

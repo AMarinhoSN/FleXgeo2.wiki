@@ -32,7 +32,7 @@ Run:
 flexgeo2 --help
 ```
 
-You should see the command-line options for input files, output directories, chain filtering, plotting, reference-state comparison, clustering, and verbose output.
+You should see the command-line options for input files, output directories, chain filtering, plotting, reference-state comparison and clustering.
 
 ## Development extras
 

@@ -8,7 +8,7 @@ This page shows the smallest useful FleXgeo2 workflows: one command-line run and
 flexgeo2 path/to/structure.pdb
 ```
 
-By default, outputs are written to `results/`.
+By default, outputs are written to `results/`, and the command prints a short summary of the results and where to find them. FleXgeo2 will not write into a folder that already has files; add `--overwrite` to replace an earlier run.
 
 To choose a different output directory:
 
@@ -59,11 +59,13 @@ The returned `result` contains in-memory data frames:
 
 A standard run writes:
 
-- `geometry_descriptors.csv`
-- `residue_summary.csv`
-- `model_summary_overall.csv`
-- `plots/ensemble_overview.png`
+- `README.md`: what ran, the key results, and a guide to every file (start here)
+- `run.json`: parameters, package versions and input checksums
+- `overview.png`: curvature, torsion and `dmax` along the sequence
+- `geometry/descriptors.csv`: Melodia descriptors for every model and residue
+- `geometry/residues.csv`: per-residue statistics, including `dmax`
+- `geometry/models.csv`: per-model summary
 
-The overview plot shows curvature, torsion, and `dmax` along the residue order. For multi-model PDB files, FleXgeo2 summarizes the ensemble mean and variation, and can overlay individual model traces.
+For multi-model PDB files, the overview shows the ensemble mean and standard deviation, and overlays individual model traces. See [Understanding Outputs](Understanding-Outputs) for the files written by the optional analyses.
 
 For a runnable notebook version of this workflow, see `notebooks/01_quickstart_analysis.ipynb`.
