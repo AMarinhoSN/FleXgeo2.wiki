@@ -39,14 +39,9 @@ The fraction must be in `[0, 1)`.
 After a Python run:
 
 ```python
-from flexgeo2 import AnalysisConfig, FlexGeo2App, OutputConfig
+from flexgeo2 import AnalysisConfig, FlexGeo2App
 
-result = FlexGeo2App().run(
-    AnalysisConfig(
-        pdb_file="path/to/ensemble.pdb",
-        output=OutputConfig(write_files=False),
-    )
-)
+result = FlexGeo2App().run(AnalysisConfig(pdb_file="path/to/ensemble.pdb"))
 
 top_dmax = result.residue_summary_df.sort_values("dmax", ascending=False).head(10)
 top_dmax[["chain", "order", "residue_label", "models", "dmax"]]

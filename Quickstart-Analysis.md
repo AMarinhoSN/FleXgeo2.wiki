@@ -31,7 +31,14 @@ config = AnalysisConfig(pdb_file="path/to/structure.pdb")
 result = FlexGeo2App().run(config)
 ```
 
-To filter a chain and write to a specific directory:
+From Python, results stay in memory unless you ask for files. Write the output folder
+(the same one the CLI writes) with:
+
+```python
+result.save("path/to/results")
+```
+
+Or filter a chain and write the files during the run:
 
 ```python
 from flexgeo2 import AnalysisConfig, FlexGeo2App, OutputConfig
@@ -53,7 +60,7 @@ The returned `result` contains in-memory data frames:
 - `result.residue_summary_df`: residue-level curvature, torsion, and `dmax` summaries
 - `result.model_summary_df`: per-chain model summaries
 - `result.overall_model_summary_df`: model summaries across all selected chains
-- `result.outputs`: paths to files written by FleXgeo2
+- `result.outputs`: paths to files written by FleXgeo2 (empty until files are written)
 
 ## Default output files
 

@@ -46,8 +46,7 @@ config = AnalysisConfig(
 
 ## OutputConfig
 
-- `output_dir`: where to write the results, default `results`
-- `write_files`: set to `False` to keep the results in memory only
+- `output_dir`: where to write the results; default `None`, which writes no files
 - `overwrite`: allow writing into a folder that already has files, replacing an earlier run's outputs (other files are kept); default `False`
 - `distance_matrices`: also write `reference/matrices/<chain>.csv`; needs a reference
 
@@ -55,17 +54,16 @@ Configuration mistakes (an unknown chain or model, a residue range that is not i
 
 ## Running without writing files
 
-Use `OutputConfig(write_files=False)` when you only want the in-memory result data frames.
+Without an `output_dir` (the default), FleXgeo2 writes no files and returns the results
+in memory. Write the output folder later with `result.save()`: it uses the run's other
+output settings (plot format, residue plots, distance matrices) and, like a run, refuses a
+folder that already has files unless `overwrite=True`.
 
 ```python
-from flexgeo2 import AnalysisConfig, FlexGeo2App, OutputConfig
+from flexgeo2 import AnalysisConfig, FlexGeo2App
 
-result = FlexGeo2App().run(
-    AnalysisConfig(
-        pdb_file="path/to/ensemble.pdb",
-        output=OutputConfig(write_files=False),
-    )
-)
+result = FlexGeo2App().run(AnalysisConfig(pdb_file="path/to/ensemble.pdb"))
+result.save("path/to/results")
 ```
 
 ## Result objects
