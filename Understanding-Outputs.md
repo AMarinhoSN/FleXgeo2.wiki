@@ -31,7 +31,7 @@ results/
     └── <chain>_<start-end>.png
 ```
 
-Two more files are written when they apply:
+Some files are written only when they apply:
 
 - `geometry/models_by_chain.csv`: the per-model summary computed separately for each chain,
   when the input has more than one chain
@@ -39,6 +39,9 @@ Two more files are written when they apply:
   matrix, one file per chain, with `--distance-matrices`
 - `residue_plots/<chain>_<residue number>_<name>.png`: curvature vs torsion of each
   residue chosen with `--plot-residues`
+- `overview_<chain>.png`, `reference/heatmap_<chain>.png` and
+  `clusters/clusters_<chain>.png`: with more than 4 chains, these figures are written
+  one per chain instead of one for all chains, which would be too tall to read
 
 ## README.md and run.json
 
