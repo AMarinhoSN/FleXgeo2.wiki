@@ -27,4 +27,4 @@ Use FleXgeo2 when you want to compare local protein backbone geometry across a P
 
 For the fastest path through the software, start with [Installation](Installation) and [Quickstart Analysis](Quickstart-Analysis). For deeper analysis examples, see [Notebook Tutorials](Notebook-Tutorials).
 
-Upgrading from v2.0.0? The output layout, some options and model numbering changed; the [changelog](https://github.com/AMarinhoSN/FleXgeo2/blob/main/CHANGELOG.md) lists what changed and where each file went.
+Used the April 2026 preview tagged `v2.0.0`? The output layout, some options and model numbering have changed since; the [changelog](https://github.com/AMarinhoSN/FleXgeo2/blob/main/CHANGELOG.md) lists what changed and where each file went.

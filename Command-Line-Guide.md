@@ -157,4 +157,4 @@ flexgeo2 path/to/ensemble.pdb \
 | `--cluster-residue-range` | Residue window for range clustering; can be repeated | None |
 | `--distance-matrices` | Also write distance matrices (needs a reference) | `False` |
 
-`--output-verbose` from v2.0.0 was removed: per-model tables are now written by default, distance matrices need `--distance-matrices`, and per-residue cluster plots are replaced by `clusters/clusters.png`. See the [changelog](https://github.com/AMarinhoSN/FleXgeo2/blob/main/CHANGELOG.md).
+`--output-verbose` from the April 2026 preview was removed: per-model tables are now written by default, distance matrices need `--distance-matrices`, and per-residue cluster plots are replaced by `clusters/clusters.png`. See the [changelog](https://github.com/AMarinhoSN/FleXgeo2/blob/main/CHANGELOG.md).

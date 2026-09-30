@@ -111,9 +111,10 @@ of different runs never mix. To replace an earlier run, add `--overwrite`
 (`OutputConfig(overwrite=True)` in Python): the files of the earlier run are removed
 first, and any other files in the folder are kept.
 
-## Upgrading from v2.0.0
+## Upgrading from the April 2026 preview
 
-v2.0.0 wrote a different layout (e.g. `geometry_descriptors.csv`,
-`plots/ensemble_overview.png`, `chains/<chain>/...`) and had an `--output-verbose` option.
+The April 2026 preview (tagged `v2.0.0`, since withdrawn) wrote a different layout (e.g.
+`geometry_descriptors.csv`, `plots/ensemble_overview.png`, `chains/<chain>/...`) and had
+an `--output-verbose` option.
 The [changelog](https://github.com/AMarinhoSN/FleXgeo2/blob/main/CHANGELOG.md) maps every
 old file to its new location.
